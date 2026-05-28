@@ -1,98 +1,95 @@
 # Optimise Img
 
-Application desktop pour optimiser en masse des images produits e-commerce : conversion WebP, redimensionnement proportionnel, compression et suppression des métadonnées.
+Application simple pour optimiser rapidement des images produits e-commerce en `.webp` avec compression automatique.
 
-Les fichiers originaux (.jpg, .jpeg, .png) ne sont **jamais** modifiés. Les versions optimisées sont enregistrées dans un sous-dossier `optimized/`.
+Les images originales ne sont jamais modifiées.
 
-## Prérequis
 
-- [Node.js](https://nodejs.org/) 18 ou plus récent (recommandé : LTS)
-- Windows, macOS ou Linux
+# Installation
 
-### Node.js n’est pas installé ? (erreur « npm n’est pas reconnu »)
+## Étape 1 — Télécharger l’application
 
-1. Téléchargez et installez la version **LTS** sur [nodejs.org](https://nodejs.org/), **ou** exécutez dans PowerShell :
-   ```powershell
-   winget install OpenJS.NodeJS.LTS
-   ```
-2. **Fermez puis rouvrez** le terminal (ou Cursor) pour que `npm` soit reconnu.
-3. Vérifiez :
-   ```powershell
-   node --version
-   npm --version
-   ```
+Téléchargez puis extrayez le dossier de l’application sur votre ordinateur.
 
-## Installation
 
-Ouvrez un terminal dans le dossier du projet :
+## Étape 2 — Lancer l’application
+
+Double-cliquez simplement sur "Optimise Img.exe"
+
+
+Aucune installation de Node.js ou commande n’est nécessaire.
+
+
+# Utilisation
+
+## Étape 1 — Sélectionner un dossier
+
+Cliquez sur **Parcourir…** puis choisissez le dossier contenant vos images, si vous ne voyez aucun fichier, c'est normal car il faut sélectionner le dossier et non l'image.
+
+Formats compatibles : JPG, JPEG, PNG
+
+
+## Étape 2 — Régler les paramètres (optionnel)
+
+Vous pouvez modifier :
+
+* **Largeur max.** → taille maximale des images
+* **Qualité WebP** → niveau de compression
+
+Les proportions sont automatiquement conservées.
+
+
+## Étape 3 — Optimiser les images
+
+Cliquez sur "Optimiser les images"
+
+
+L’application convertit automatiquement les images en `.webp`.
+
+
+## Étape 4 — Récupérer les images optimisées
+
+Les fichiers optimisés sont enregistrés automatiquement dans un dossier :
 
 ```bash
-cd optimise-img
-npm install
+optimized/
 ```
 
-Sous Windows :
-
-- Double-cliquez sur **`start.bat`**, ou
-- Exécutez **`install-deps.ps1`** puis **`npm start`** dans PowerShell.
-
-Si `npm` n’est pas reconnu après l’installation de Node.js, **fermez et rouvrez** le terminal.
-
-## Lancement
-
-**Important :** n’ouvrez pas `index.html` dans un navigateur (Chrome, Edge, Live Server, etc.). L’application doit tourner dans **Electron**.
+Exemple :
 
 ```bash
-npm start
-```
-
-Sous Windows, vous pouvez aussi double-cliquer sur `start.bat` (installe `npm install` puis lance l’app).
-
-## Générer un `.exe` (Windows)
-
-```bash
-npm run build
-```
-
-Le fichier d'installation `.exe` est généré dans le dossier `dist/` (type NSIS).
-
-## Utilisation
-
-1. Cliquez sur **Parcourir…** et sélectionnez le dossier contenant vos images.
-2. Ajustez si besoin :
-   - **Largeur max.** : largeur maximale en pixels (défaut : 1600). La hauteur est calculée automatiquement pour conserver les proportions. Les images plus petites ne sont pas agrandies.
-   - **Qualité WebP** : de 1 à 100 (défaut : 82).
-3. Cliquez sur **Optimiser les images**.
-4. Suivez la barre de progression et le détail fichier par fichier (poids avant / après).
-5. Récupérez les fichiers dans `votre-dossier/optimized/` au format `.webp`.
-
-### Exemple de structure
-
-```
-mes-produits/
-├── photo1.jpg
-├── photo2.png
+Mes Images/
+├── image1.jpg
+├── image2.png
 └── optimized/
-    ├── photo1.webp
-    └── photo2.webp
+    ├── image1.webp
+    └── image2.webp
 ```
 
-## Comportement technique
 
-| Fonctionnalité | Détail |
-|----------------|--------|
-| Formats lus | `.jpg`, `.jpeg`, `.png` |
-| Format de sortie | `.webp` |
-| Métadonnées | Supprimées à l’export (EXIF, etc.) |
-| Orientation | Correction automatique selon EXIF avant conversion |
-| Originaux | Jamais écrasés ni déplacés |
+# Fonctionnalités
 
-## Dépannage
+* Conversion automatique en `.webp`
+* Compression optimisée
+* Redimensionnement automatique
+* Suppression des métadonnées EXIF
+* Conservation des proportions
+* Les fichiers originaux restent intacts
 
-- **« Aucune image trouvée »** : vérifiez que les fichiers sont bien en `.jpg`, `.jpeg` ou `.png` à la racine du dossier sélectionné (pas dans des sous-dossiers).
-- **Erreur Sharp / module natif** : relancez `npm install` dans le dossier du projet.
-- **Dossier optimized inaccessible** : vérifiez les droits d’écriture sur le dossier source.
 
-## Licence
+# Dépannage
 
-MIT
+## “Aucune image trouvée”
+
+Vérifiez que vos images sont bien en :
+
+```bash
+.jpg
+.jpeg
+.png
+```
+
+
+## L’application ne se lance pas
+
+Essayez de lancer l’application en tant qu’administrateur.
