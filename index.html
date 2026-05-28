@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    />
+    <title>Optimise Img — E-commerce</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Optimise Img</h1>
+        <p class="subtitle">
+          Conversion WebP, redimensionnement et compression pour votre boutique en ligne
+        </p>
+      </header>
+
+      <main>
+        <section class="card">
+          <label class="field">
+            <span class="label">Dossier source</span>
+            <div class="folder-row">
+              <input
+                type="text"
+                id="folderPath"
+                readonly
+                placeholder="Aucun dossier sélectionné"
+              />
+              <button type="button" id="btnSelectFolder" class="btn btn-secondary">
+                Parcourir…
+              </button>
+            </div>
+            <span id="fileCount" class="hint"></span>
+          </label>
+
+          <div class="options">
+            <label class="field">
+              <span class="label">Largeur max. (px)</span>
+              <input
+                type="number"
+                id="maxWidth"
+                min="100"
+                max="8000"
+                value="1600"
+              />
+            </label>
+            <label class="field">
+              <span class="label">Qualité WebP (1–100)</span>
+              <input
+                type="number"
+                id="quality"
+                min="1"
+                max="100"
+                value="82"
+              />
+            </label>
+          </div>
+
+          <button type="button" id="btnOptimize" class="btn btn-primary" disabled>
+            Optimiser les images
+          </button>
+        </section>
+
+        <section class="card progress-card hidden" id="progressSection">
+          <div class="progress-header">
+            <span id="progressLabel">Préparation…</span>
+            <span id="progressPercent">0 %</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p id="currentFile" class="current-file"></p>
+        </section>
+
+        <section class="card summary-card hidden" id="summarySection">
+          <h2>Résultat</h2>
+          <div class="totals">
+            <div class="total-item">
+              <span class="total-label">Poids total avant</span>
+              <span id="totalBefore" class="total-value">—</span>
+            </div>
+            <div class="total-item">
+              <span class="total-label">Poids total après</span>
+              <span id="totalAfter" class="total-value">—</span>
+            </div>
+            <div class="total-item highlight">
+              <span class="total-label">Économie</span>
+              <span id="totalSaved" class="total-value">—</span>
+            </div>
+          </div>
+          <p id="outputPath" class="output-path"></p>
+          <ul id="resultsList" class="results-list"></ul>
+          <div id="errorsBox" class="errors-box hidden"></div>
+        </section>
+
+        <div id="statusMessage" class="status-message hidden" role="status"></div>
+      </main>
+
+      <footer>
+        <p>
+          Les originaux (.jpg, .jpeg, .png) ne sont jamais modifiés. Les fichiers optimisés sont
+          enregistrés dans le sous-dossier <code>optimized</code> au format WebP.
+        </p>
+      </footer>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
